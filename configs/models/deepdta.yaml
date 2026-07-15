@@ -1,0 +1,9 @@
+smiles_embedding_dim: 8
+protein_embedding_dim: 8
+smiles_channels: 8
+protein_channels: 8
+smiles_kernel_sizes: [5, 7]
+protein_kernel_sizes: [5, 7]
+hidden_dims: [64, 32]
+dropout: 0.2
+padding_index: 0

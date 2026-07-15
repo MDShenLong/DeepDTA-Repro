@@ -1,0 +1,3 @@
+morgan_radius: 2
+morgan_bits: 512
+alpha: 10.0
