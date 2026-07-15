@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from deepdta_repro.baselines import DummyMeanRegressor, RidgeAffinityRegressor
+from deepdta_repro.baselines import DummyMeanRegressor, HistGradientBoostingAffinityRegressor, RidgeAffinityRegressor
 from deepdta_repro.features import FeatureConfig, build_feature_matrix, protein_composition
 
 
@@ -42,3 +42,12 @@ def test_ridge_baseline_fits_finite_predictions() -> None:
     predictions = model.predict(x)
     assert predictions.shape == y.shape
     assert np.all(np.isfinite(predictions))
+
+
+def test_hist_gradient_boosting_baseline_is_deterministic() -> None:
+    rng = np.random.default_rng(7)
+    features = rng.normal(size=(80, 4))
+    labels = features[:, 0] ** 2 + features[:, 1]
+    first = HistGradientBoostingAffinityRegressor(max_iter=20, random_state=3).fit(features, labels)
+    second = HistGradientBoostingAffinityRegressor(max_iter=20, random_state=3).fit(features, labels)
+    np.testing.assert_allclose(first.predict(features), second.predict(features))

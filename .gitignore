@@ -19,6 +19,7 @@ outputs/metrics/*
 outputs/figures/*
 outputs/logs/*
 outputs/experiments/*
+outputs/stage5/*
 
 # Keep the directory structure in Git.
 !data/raw/.gitkeep
@@ -39,6 +40,7 @@ data/splits/*/*
 !outputs/figures/.gitkeep
 !outputs/logs/.gitkeep
 !outputs/experiments/.gitkeep
+!outputs/stage5/.gitkeep
 
 .ipynb_checkpoints/
 *.log
