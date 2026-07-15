@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+
+# Raw/intermediate/processed datasets and generated experiment artifacts.
+data/raw/*
+data/interim/*
+data/processed/*
+outputs/models/*
+outputs/metrics/*
+outputs/figures/*
+outputs/logs/*
+
+# Keep the directory structure in Git.
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!outputs/models/.gitkeep
+!outputs/metrics/.gitkeep
+!outputs/figures/.gitkeep
+!outputs/logs/.gitkeep
+
+.ipynb_checkpoints/
+*.log
