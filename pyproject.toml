@@ -21,6 +21,7 @@ dependencies = [
   "tqdm",
   "rdkit",
   "biopython",
+  "pyarrow",
 ]
 
 [project.optional-dependencies]

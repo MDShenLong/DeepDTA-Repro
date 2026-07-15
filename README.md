@@ -51,5 +51,29 @@ fails, it prints every source URL and exact placement path under
 The audit report is written to `reports/davis_data_audit.md`. Regenerable JSON,
 CSV, and figures are written below `outputs/` and remain excluded from Git.
 
-Data preparation, encoding, split creation, training, and evaluation commands
-will be added only after their implementations are completed and tested.
+## Prepare samples and frozen splits
+
+Stage 3 locally creates the stable sample table, fixed character encoders, and
+four audited split protocols. Run the commands in this order:
+
+```powershell
+Set-Location D:\Codex\DeepDTA-Repro
+.\.venv\Scripts\Activate.ps1
+python scripts\prepare_data.py
+python scripts\create_splits.py
+python scripts\audit_splits.py
+python -m pytest -v
+```
+
+The processed CSV/Parquet tables and complete split index CSVs are intentionally
+Git-ignored because the upstream data license is unclear. Small configurations,
+aggregate summaries, split metadata, and hashes are tracked. A later training
+stage must read these frozen files and verify their hashes; it must not split the
+data again. The official setting1 test file must not be used for tuning.
+
+The formal cold-protein protocol groups identical full protein sequences rather
+than only protein IDs. This prevents different IDs carrying the same sequence
+from leaking across train, validation, and test.
+
+Model training and evaluation commands will be added only after their
+implementations are completed and tested.

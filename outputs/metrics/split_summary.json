@@ -1,0 +1,458 @@
+{
+  "source_sample_sha256": "373f393008a176995773db5fd096c6efd65447008af4e92fcc2ec5aaeaef5aee",
+  "protocols": {
+    "official_setting1": {
+      "method": "official fixed test; one of five official training folds is validation",
+      "fold_audits": [
+        {
+          "sample_overlap_counts": {
+            "train_validation": 0,
+            "train_test": 0,
+            "validation_test": 0
+          },
+          "union_sample_count": 30056,
+          "expected_sample_count": 30056,
+          "complete_coverage": true,
+          "sample_id_unique": true,
+          "pkd_label_integrity": true,
+          "shared_across_partitions": {
+            "drug_id": 68,
+            "protein_id": 442,
+            "protein_sequence_group_id": 379,
+            "protein_sequence_hash": 379
+          },
+          "isolation_column": null,
+          "isolation_passed": true,
+          "partition_statistics": {
+            "train": {
+              "sample_count": 20036,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.4523972161466565,
+              "pkd_max": 10.7958800173441
+            },
+            "validation": {
+              "sample_count": 5010,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.44804918150133,
+              "pkd_max": 10.602059991328
+            },
+            "test": {
+              "sample_count": 5010,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.451570746712067,
+              "pkd_max": 10.6197887582884
+            }
+          }
+        },
+        {
+          "sample_overlap_counts": {
+            "train_validation": 0,
+            "train_test": 0,
+            "validation_test": 0
+          },
+          "union_sample_count": 30056,
+          "expected_sample_count": 30056,
+          "complete_coverage": true,
+          "sample_id_unique": true,
+          "pkd_label_integrity": true,
+          "shared_across_partitions": {
+            "drug_id": 68,
+            "protein_id": 442,
+            "protein_sequence_group_id": 379,
+            "protein_sequence_hash": 379
+          },
+          "isolation_column": null,
+          "isolation_passed": true,
+          "partition_statistics": {
+            "train": {
+              "sample_count": 20037,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.4473931712802,
+              "pkd_max": 10.7958800173441
+            },
+            "validation": {
+              "sample_count": 5009,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.468065491933465,
+              "pkd_max": 10.431798275933
+            },
+            "test": {
+              "sample_count": 5010,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.451570746712067,
+              "pkd_max": 10.6197887582884
+            }
+          }
+        },
+        {
+          "sample_overlap_counts": {
+            "train_validation": 0,
+            "train_test": 0,
+            "validation_test": 0
+          },
+          "union_sample_count": 30056,
+          "expected_sample_count": 30056,
+          "complete_coverage": true,
+          "sample_id_unique": true,
+          "pkd_label_integrity": true,
+          "shared_across_partitions": {
+            "drug_id": 68,
+            "protein_id": 442,
+            "protein_sequence_group_id": 379,
+            "protein_sequence_hash": 379
+          },
+          "isolation_column": null,
+          "isolation_passed": true,
+          "partition_statistics": {
+            "train": {
+              "sample_count": 20037,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.454287727988314,
+              "pkd_max": 10.7958800173441
+            },
+            "validation": {
+              "sample_count": 5009,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.440485888667243,
+              "pkd_max": 10.3279021420643
+            },
+            "test": {
+              "sample_count": 5010,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.451570746712067,
+              "pkd_max": 10.6197887582884
+            }
+          }
+        },
+        {
+          "sample_overlap_counts": {
+            "train_validation": 0,
+            "train_test": 0,
+            "validation_test": 0
+          },
+          "union_sample_count": 30056,
+          "expected_sample_count": 30056,
+          "complete_coverage": true,
+          "sample_id_unique": true,
+          "pkd_label_integrity": true,
+          "shared_across_partitions": {
+            "drug_id": 68,
+            "protein_id": 442,
+            "protein_sequence_group_id": 379,
+            "protein_sequence_hash": 379
+          },
+          "isolation_column": null,
+          "isolation_passed": true,
+          "partition_statistics": {
+            "train": {
+              "sample_count": 20037,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.446267540138432,
+              "pkd_max": 10.602059991328
+            },
+            "validation": {
+              "sample_count": 5009,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.472568241222261,
+              "pkd_max": 10.7958800173441
+            },
+            "test": {
+              "sample_count": 5010,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.451570746712067,
+              "pkd_max": 10.6197887582884
+            }
+          }
+        },
+        {
+          "sample_overlap_counts": {
+            "train_validation": 0,
+            "train_test": 0,
+            "validation_test": 0
+          },
+          "union_sample_count": 30056,
+          "expected_sample_count": 30056,
+          "complete_coverage": true,
+          "sample_id_unique": true,
+          "pkd_label_integrity": true,
+          "shared_across_partitions": {
+            "drug_id": 68,
+            "protein_id": 442,
+            "protein_sequence_group_id": 379,
+            "protein_sequence_hash": 379
+          },
+          "isolation_column": null,
+          "isolation_passed": true,
+          "partition_statistics": {
+            "train": {
+              "sample_count": 20037,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.457291739533508,
+              "pkd_max": 10.7958800173441
+            },
+            "validation": {
+              "sample_count": 5009,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.42846924276366,
+              "pkd_max": 10.2365720064371
+            },
+            "test": {
+              "sample_count": 5010,
+              "drug_count": 68,
+              "protein_id_count": 442,
+              "protein_sequence_group_count": 379,
+              "pkd_min": 5.0,
+              "pkd_mean": 5.451570746712067,
+              "pkd_max": 10.6197887582884
+            }
+          }
+        }
+      ],
+      "metadata_sha256": "44b38fb9df347af636b02261f7a82e6d526b0658549a7a579c2c5e41e5652ffc"
+    },
+    "random": {
+      "method": {
+        "split_name": "random",
+        "seed": 2025,
+        "label_column": "pkd",
+        "train_fraction": 0.8,
+        "validation_fraction": 0.1,
+        "test_fraction": 0.1,
+        "smiles_max_length": 100,
+        "protein_max_length": 1500,
+        "padding_side": "right",
+        "truncation_side": "right",
+        "group_column": null,
+        "source_sample_sha256": "373f393008a176995773db5fd096c6efd65447008af4e92fcc2ec5aaeaef5aee",
+        "candidate_searches": 0
+      },
+      "leakage_audit": {
+        "sample_overlap_counts": {
+          "train_validation": 0,
+          "train_test": 0,
+          "validation_test": 0
+        },
+        "union_sample_count": 30056,
+        "expected_sample_count": 30056,
+        "complete_coverage": true,
+        "sample_id_unique": true,
+        "pkd_label_integrity": true,
+        "shared_across_partitions": {
+          "drug_id": 68,
+          "protein_id": 442,
+          "protein_sequence_group_id": 379,
+          "protein_sequence_hash": 379
+        },
+        "isolation_column": null,
+        "isolation_passed": true,
+        "partition_statistics": {
+          "train": {
+            "sample_count": 24045,
+            "drug_count": 68,
+            "protein_id_count": 442,
+            "protein_sequence_group_count": 379,
+            "pkd_min": 5.0,
+            "pkd_mean": 5.448328415099331,
+            "pkd_max": 10.7212463990472
+          },
+          "validation": {
+            "sample_count": 3006,
+            "drug_count": 68,
+            "protein_id_count": 442,
+            "protein_sequence_group_count": 379,
+            "pkd_min": 5.0,
+            "pkd_mean": 5.470150153458378,
+            "pkd_max": 10.431798275933
+          },
+          "test": {
+            "sample_count": 3005,
+            "drug_count": 68,
+            "protein_id_count": 442,
+            "protein_sequence_group_count": 379,
+            "pkd_min": 5.0,
+            "pkd_mean": 5.458568506057979,
+            "pkd_max": 10.7958800173441
+          }
+        }
+      },
+      "metadata_sha256": "424f9facc2013cce380e8393d488cae443c7235bc5e2c3dd1eb29bc433e4fc96"
+    },
+    "cold_drug": {
+      "method": {
+        "split_name": "cold_drug",
+        "seed": 2025,
+        "label_column": "pkd",
+        "train_fraction": 0.8,
+        "validation_fraction": 0.1,
+        "test_fraction": 0.1,
+        "smiles_max_length": 100,
+        "protein_max_length": 1500,
+        "padding_side": "right",
+        "truncation_side": "right",
+        "group_column": "drug_id",
+        "source_sample_sha256": "373f393008a176995773db5fd096c6efd65447008af4e92fcc2ec5aaeaef5aee",
+        "candidate_searches": 2000
+      },
+      "leakage_audit": {
+        "sample_overlap_counts": {
+          "train_validation": 0,
+          "train_test": 0,
+          "validation_test": 0
+        },
+        "union_sample_count": 30056,
+        "expected_sample_count": 30056,
+        "complete_coverage": true,
+        "sample_id_unique": true,
+        "pkd_label_integrity": true,
+        "shared_across_partitions": {
+          "drug_id": 0,
+          "protein_id": 442,
+          "protein_sequence_group_id": 379,
+          "protein_sequence_hash": 379
+        },
+        "isolation_column": "drug_id",
+        "isolation_passed": true,
+        "partition_statistics": {
+          "train": {
+            "sample_count": 23868,
+            "drug_count": 54,
+            "protein_id_count": 442,
+            "protein_sequence_group_count": 379,
+            "pkd_min": 5.0,
+            "pkd_mean": 5.432941103946452,
+            "pkd_max": 10.7958800173441
+          },
+          "validation": {
+            "sample_count": 3094,
+            "drug_count": 7,
+            "protein_id_count": 442,
+            "protein_sequence_group_count": 379,
+            "pkd_min": 5.0,
+            "pkd_mean": 5.605688424920316,
+            "pkd_max": 10.6197887582884
+          },
+          "test": {
+            "sample_count": 3094,
+            "drug_count": 7,
+            "protein_id_count": 442,
+            "protein_sequence_group_count": 379,
+            "pkd_min": 5.0,
+            "pkd_mean": 5.440817132309681,
+            "pkd_max": 10.4436974992327
+          }
+        }
+      },
+      "metadata_sha256": "a4b56f5ae2058b8273c1c7f5241aa52db4983c684c581133c3f6b4f673026ee3"
+    },
+    "cold_protein": {
+      "method": {
+        "split_name": "cold_protein",
+        "seed": 2025,
+        "label_column": "pkd",
+        "train_fraction": 0.8,
+        "validation_fraction": 0.1,
+        "test_fraction": 0.1,
+        "smiles_max_length": 100,
+        "protein_max_length": 1500,
+        "padding_side": "right",
+        "truncation_side": "right",
+        "group_column": "protein_sequence_group_id",
+        "source_sample_sha256": "373f393008a176995773db5fd096c6efd65447008af4e92fcc2ec5aaeaef5aee",
+        "candidate_searches": 2000
+      },
+      "leakage_audit": {
+        "sample_overlap_counts": {
+          "train_validation": 0,
+          "train_test": 0,
+          "validation_test": 0
+        },
+        "union_sample_count": 30056,
+        "expected_sample_count": 30056,
+        "complete_coverage": true,
+        "sample_id_unique": true,
+        "pkd_label_integrity": true,
+        "shared_across_partitions": {
+          "drug_id": 68,
+          "protein_id": 0,
+          "protein_sequence_group_id": 0,
+          "protein_sequence_hash": 0
+        },
+        "isolation_column": "protein_sequence_group_id",
+        "isolation_passed": true,
+        "partition_statistics": {
+          "train": {
+            "sample_count": 24072,
+            "drug_count": 68,
+            "protein_id_count": 354,
+            "protein_sequence_group_count": 306,
+            "pkd_min": 5.0,
+            "pkd_mean": 5.455306780485375,
+            "pkd_max": 10.7958800173441
+          },
+          "validation": {
+            "sample_count": 2992,
+            "drug_count": 68,
+            "protein_id_count": 44,
+            "protein_sequence_group_count": 32,
+            "pkd_min": 5.0,
+            "pkd_mean": 5.449810248510542,
+            "pkd_max": 10.0
+          },
+          "test": {
+            "sample_count": 2992,
+            "drug_count": 68,
+            "protein_id_count": 44,
+            "protein_sequence_group_count": 41,
+            "pkd_min": 5.0,
+            "pkd_mean": 5.422910888929153,
+            "pkd_max": 10.6197887582884
+          }
+        }
+      },
+      "metadata_sha256": "56310dbc183c39563285649093b8ba37627354a798382ad257481d140b9414ed"
+    }
+  },
+  "all_file_hashes_verified": true
+}

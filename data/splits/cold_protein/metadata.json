@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "split_name": "cold_protein",
+  "generated_time_utc": "2026-07-15T05:51:38.059122+00:00",
+  "configuration": {
+    "split_name": "cold_protein",
+    "seed": 2025,
+    "label_column": "pkd",
+    "train_fraction": 0.8,
+    "validation_fraction": 0.1,
+    "test_fraction": 0.1,
+    "smiles_max_length": 100,
+    "protein_max_length": 1500,
+    "padding_side": "right",
+    "truncation_side": "right",
+    "group_column": "protein_sequence_group_id",
+    "source_sample_sha256": "373f393008a176995773db5fd096c6efd65447008af4e92fcc2ec5aaeaef5aee",
+    "candidate_searches": 2000
+  },
+  "environment": {
+    "python": "3.14.5",
+    "numpy": "2.5.1",
+    "pandas": "3.0.3"
+  },
+  "source_sample_sha256": "373f393008a176995773db5fd096c6efd65447008af4e92fcc2ec5aaeaef5aee",
+  "files": {
+    "train.csv": {
+      "sha256": "89215e23332075714c9d17099dd0c5012c0ca3d28596df3d0fd8884fea8052e4",
+      "sample_count": 24072
+    },
+    "validation.csv": {
+      "sha256": "9d1b71e871630858c88147936b654cc6fbeb1315c46270ff413b85e0617030ff",
+      "sample_count": 2992
+    },
+    "test.csv": {
+      "sha256": "a50db5c45dc07ce59cdd630669a1dcc4b35969f3d220d299cd964309eb9b26d3",
+      "sample_count": 2992
+    }
+  },
+  "leakage_audit": {
+    "sample_overlap_counts": {
+      "train_validation": 0,
+      "train_test": 0,
+      "validation_test": 0
+    },
+    "union_sample_count": 30056,
+    "expected_sample_count": 30056,
+    "complete_coverage": true,
+    "sample_id_unique": true,
+    "pkd_label_integrity": true,
+    "shared_across_partitions": {
+      "drug_id": 68,
+      "protein_id": 0,
+      "protein_sequence_group_id": 0,
+      "protein_sequence_hash": 0
+    },
+    "isolation_column": "protein_sequence_group_id",
+    "isolation_passed": true,
+    "partition_statistics": {
+      "train": {
+        "sample_count": 24072,
+        "drug_count": 68,
+        "protein_id_count": 354,
+        "protein_sequence_group_count": 306,
+        "pkd_min": 5.0,
+        "pkd_mean": 5.455306780485375,
+        "pkd_max": 10.7958800173441
+      },
+      "validation": {
+        "sample_count": 2992,
+        "drug_count": 68,
+        "protein_id_count": 44,
+        "protein_sequence_group_count": 32,
+        "pkd_min": 5.0,
+        "pkd_mean": 5.449810248510542,
+        "pkd_max": 10.0
+      },
+      "test": {
+        "sample_count": 2992,
+        "drug_count": 68,
+        "protein_id_count": 44,
+        "protein_sequence_group_count": 41,
+        "pkd_min": 5.0,
+        "pkd_mean": 5.422910888929153,
+        "pkd_max": 10.6197887582884
+      }
+    }
+  },
+  "training_contract": "Training code must read these files and must not resplit."
+}

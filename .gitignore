@@ -13,6 +13,7 @@ htmlcov/
 data/raw/*
 data/interim/*
 data/processed/*
+data/splits/*
 outputs/models/*
 outputs/metrics/*
 outputs/figures/*
@@ -23,8 +24,15 @@ outputs/logs/*
 !data/raw/data_manifest.json
 !data/interim/.gitkeep
 !data/processed/.gitkeep
+!data/splits/.gitkeep
+!data/splits/*/
+data/splits/*/*
+!data/splits/*/metadata.json
 !outputs/models/.gitkeep
 !outputs/metrics/.gitkeep
+!outputs/metrics/split_summary.csv
+!outputs/metrics/split_summary.json
+!outputs/metrics/encoding_summary.json
 !outputs/figures/.gitkeep
 !outputs/logs/.gitkeep
 

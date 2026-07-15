@@ -1,0 +1,13 @@
+split_name: official_setting1
+seed: 2025
+label_column: pkd
+train_fraction: 0.6666666667
+validation_fraction: 0.16666666665
+test_fraction: 0.16666666665
+smiles_max_length: 100
+protein_max_length: 1500
+padding_side: right
+truncation_side: right
+group_column: null
+source_sample_sha256: 373f393008a176995773db5fd096c6efd65447008af4e92fcc2ec5aaeaef5aee
+candidate_searches: 0
