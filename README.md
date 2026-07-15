@@ -75,5 +75,36 @@ The formal cold-protein protocol groups identical full protein sequences rather
 than only protein IDs. This prevents different IDs carrying the same sequence
 from leaking across train, validation, and test.
 
-Model training and evaluation commands will be added only after their
-implementations are completed and tested.
+## Baselines and compact DeepDTA experiments
+
+Stage 4 compares a training-mean Dummy model, a fixed 533-feature Morgan + amino
+acid composition Ridge model, and a compact two-branch PyTorch DeepDTA. The CPU
+workflow reads only stage-3 frozen indices.
+
+Run a quick real-data smoke test:
+
+```powershell
+python scripts\train_deepdta.py --split random --smoke
+```
+
+Run every formal baseline and neural experiment, then aggregate results:
+
+```powershell
+python scripts\run_experiments.py
+```
+
+Individual commands are also available:
+
+```powershell
+python scripts\train_baselines.py
+python scripts\train_deepdta.py --split random
+python scripts\train_deepdta.py --split cold_drug
+python scripts\train_deepdta.py --split cold_protein
+python scripts\train_deepdta.py --split official_setting1 --fold 0
+python scripts\evaluate_models.py
+```
+
+For official setting1, folds 0 through 4 must all be trained before aggregation.
+Checkpoints, per-sample predictions, and plots stay under the Git-ignored
+`outputs/experiments/`; the small aggregate CSV/JSON and Markdown report are
+tracked. Test data are evaluated only after validation checkpoint selection.

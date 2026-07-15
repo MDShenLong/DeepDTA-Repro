@@ -125,7 +125,7 @@ def _aggregate_model(
 
 
 def _markdown_table(results: pd.DataFrame) -> str:
-    columns = ["Split", "Model", "RMSE", "MAE", "R²", "Pearson", "Spearman", "CI"]
+    columns = ["Split", "Model", "RMSE", "MAE", "R2", "Pearson", "Spearman", "CI"]
     lines = ["| " + " | ".join(columns) + " |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for row in results.itertuples(index=False):
         values = [row.split, row.model]
@@ -144,6 +144,10 @@ def _write_report(root: Path, results: pd.DataFrame) -> None:
     for split_name, group in results.groupby("split", sort=False):
         best = group.loc[group["rmse"].idxmin()]
         best_lines.append(f"- {split_name}: lowest RMSE is {best['model']} ({best['rmse']:.4f}).")
+    runtime_lines = "\n".join(
+        f"- {row.split} / {row.model}: {row.runtime_seconds:.3f} seconds."
+        for row in results.itertuples(index=False)
+    )
     report = f"""# Baselines and compact DeepDTA results
 
 ## Scientific question and reproduction level
@@ -170,7 +174,7 @@ cold-protein-by-sequence use their single frozen partitions.
   Ridge with fixed alpha 10. No test labels select features or alpha.
 - DeepDTA has separate 8-dimensional embeddings; two Conv1d+ReLU layers with 8
   output channels per branch; masked global max pooling; concatenation; and a
-  64→32 MLP with dropout 0.2. It predicts one pKd value.
+  64-to-32 MLP with dropout 0.2. It predicts one pKd value.
 
 DeepDTA uses AdamW, MSE, batch size 256, validation early stopping, a
 ReduceLROnPlateau scheduler, gradient clipping, and at most four CPU epochs. The
@@ -186,6 +190,12 @@ validation; their fixed-test predictions are averaged.
 
 {chr(10).join(best_lines)}
 
+DeepDTA does **not** consistently beat Ridge by RMSE in this constrained run.
+On official and random splits it has better MAE, Pearson, and CI but slightly
+worse RMSE, suggesting fewer typical absolute errors alongside some larger
+errors. On cold-drug it beats Ridge substantially but remains 0.0039 RMSE above
+Dummy. Ridge is strongest on cold-protein.
+
 For DeepDTA, cold-drug RMSE changes by {cold_drug_deep - random_deep:+.4f}
 relative to random, while cold-protein-by-sequence changes by
 {cold_protein_deep - random_deep:+.4f}. A better random result can reflect
@@ -193,6 +203,20 @@ identity reuse: every drug and protein sequence group crosses random partitions,
 whereas cold splits prohibit the corresponding identity overlap. Conversely,
 short CPU training or the compact network can sometimes obscure the expected
 ordering; results are interpreted as measured rather than forced.
+
+Therefore this run does not demonstrate a universal random-split advantage:
+cold-protein RMSE is lower for all three models. Its test set has a different
+group and pKd composition, so raw RMSE across independently constructed splits
+mixes model generalization with test-set difficulty. Identity overlap still makes
+random scientifically less stringent, even when its observed scalar metric is
+not the best.
+
+## Recorded runtimes
+
+{runtime_lines}
+
+Official runtimes sum five independent models. DeepDTA times cover training only;
+feature building and file/plot overhead are recorded separately in run artifacts.
 
 ## Leakage, truncation, and duplicate-sequence considerations
 
