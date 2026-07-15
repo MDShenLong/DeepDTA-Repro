@@ -1,0 +1,102 @@
+{
+  "dataset_name": "Davis (DeepDTA repository version)",
+  "dataset_version": "a546a8433a6822e958f36171c4356ad6f414d623",
+  "source_repository": "https://github.com/hkmztrk/DeepDTA",
+  "source_urls": [
+    "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/davis/ligands_can.txt",
+    "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/davis/proteins.txt",
+    "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/davis/Y",
+    "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/davis/folds/train_fold_setting1.txt",
+    "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/davis/folds/test_fold_setting1.txt",
+    "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/README.md"
+  ],
+  "retrieval_time_utc": "2026-07-15T03:38:03.029242+00:00",
+  "license_status": "unclear",
+  "citation": "Ozturk H, Ozgur A, Ozkirimli E. DeepDTA: deep drug-target binding affinity prediction. Bioinformatics. 2018;34(17):i821-i829. doi:10.1093/bioinformatics/bty593.",
+  "files": [
+    {
+      "dataset_name": "Davis (DeepDTA repository version)",
+      "dataset_version": "a546a8433a6822e958f36171c4356ad6f414d623",
+      "source_repository": "https://github.com/hkmztrk/DeepDTA",
+      "source_url": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/davis/ligands_can.txt",
+      "retrieval_time_utc": "2026-07-15T03:38:03.029242+00:00",
+      "local_relative_path": "data/raw/deepdta_davis/ligands_can.txt",
+      "byte_size": 5306,
+      "sha256": "141094d99510a52091d2ea1b05be7c1f66b2c5fcaeeeb261eaf4cbf2128bde6d",
+      "file_role": "ordered ligand-name to canonical-SMILES JSON dictionary",
+      "license_status": "unclear",
+      "citation": "Ozturk H, Ozgur A, Ozkirimli E. DeepDTA: deep drug-target binding affinity prediction. Bioinformatics. 2018;34(17):i821-i829. doi:10.1093/bioinformatics/bty593.",
+      "notes": "Downloaded verbatim from an immutable GitHub commit; raw data are excluded from Git. No explicit repository/data license was found during this audit."
+    },
+    {
+      "dataset_name": "Davis (DeepDTA repository version)",
+      "dataset_version": "a546a8433a6822e958f36171c4356ad6f414d623",
+      "source_repository": "https://github.com/hkmztrk/DeepDTA",
+      "source_url": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/davis/proteins.txt",
+      "retrieval_time_utc": "2026-07-15T03:38:03.029242+00:00",
+      "local_relative_path": "data/raw/deepdta_davis/proteins.txt",
+      "byte_size": 355211,
+      "sha256": "187cedeee10cd3b58af915a2861a5ed0c4ff42a2d728f4dea5e0b47e3d75b291",
+      "file_role": "ordered protein-name to amino-acid-sequence JSON dictionary",
+      "license_status": "unclear",
+      "citation": "Ozturk H, Ozgur A, Ozkirimli E. DeepDTA: deep drug-target binding affinity prediction. Bioinformatics. 2018;34(17):i821-i829. doi:10.1093/bioinformatics/bty593.",
+      "notes": "Downloaded verbatim from an immutable GitHub commit; raw data are excluded from Git. No explicit repository/data license was found during this audit."
+    },
+    {
+      "dataset_name": "Davis (DeepDTA repository version)",
+      "dataset_version": "a546a8433a6822e958f36171c4356ad6f414d623",
+      "source_repository": "https://github.com/hkmztrk/DeepDTA",
+      "source_url": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/davis/Y",
+      "retrieval_time_utc": "2026-07-15T03:38:03.029242+00:00",
+      "local_relative_path": "data/raw/deepdta_davis/Y",
+      "byte_size": 240605,
+      "sha256": "9855c4f234ec6dd18295b0e0cd6ee54214cafa908c6eb1d447b47d454fc0294a",
+      "file_role": "pickled NumPy drug-by-protein Kd matrix in nM",
+      "license_status": "unclear",
+      "citation": "Ozturk H, Ozgur A, Ozkirimli E. DeepDTA: deep drug-target binding affinity prediction. Bioinformatics. 2018;34(17):i821-i829. doi:10.1093/bioinformatics/bty593.",
+      "notes": "Downloaded verbatim from an immutable GitHub commit; raw data are excluded from Git. No explicit repository/data license was found during this audit."
+    },
+    {
+      "dataset_name": "Davis (DeepDTA repository version)",
+      "dataset_version": "a546a8433a6822e958f36171c4356ad6f414d623",
+      "source_repository": "https://github.com/hkmztrk/DeepDTA",
+      "source_url": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/davis/folds/train_fold_setting1.txt",
+      "retrieval_time_utc": "2026-07-15T03:38:03.029242+00:00",
+      "local_relative_path": "data/raw/deepdta_davis/folds/train_fold_setting1.txt",
+      "byte_size": 166040,
+      "sha256": "bb7a63b2178c40a4e2417bc701b95511407787fa5eabb6a43a695fe6bd722f56",
+      "file_role": "five official training/validation fold index lists",
+      "license_status": "unclear",
+      "citation": "Ozturk H, Ozgur A, Ozkirimli E. DeepDTA: deep drug-target binding affinity prediction. Bioinformatics. 2018;34(17):i821-i829. doi:10.1093/bioinformatics/bty593.",
+      "notes": "Downloaded verbatim from an immutable GitHub commit; raw data are excluded from Git. No explicit repository/data license was found during this audit."
+    },
+    {
+      "dataset_name": "Davis (DeepDTA repository version)",
+      "dataset_version": "a546a8433a6822e958f36171c4356ad6f414d623",
+      "source_repository": "https://github.com/hkmztrk/DeepDTA",
+      "source_url": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/davis/folds/test_fold_setting1.txt",
+      "retrieval_time_utc": "2026-07-15T03:38:03.029242+00:00",
+      "local_relative_path": "data/raw/deepdta_davis/folds/test_fold_setting1.txt",
+      "byte_size": 33252,
+      "sha256": "c97589fa2fae318b01870854af0ab6fdd155dd38524cc6ac1d0319418ac6d568",
+      "file_role": "fixed official test index list",
+      "license_status": "unclear",
+      "citation": "Ozturk H, Ozgur A, Ozkirimli E. DeepDTA: deep drug-target binding affinity prediction. Bioinformatics. 2018;34(17):i821-i829. doi:10.1093/bioinformatics/bty593.",
+      "notes": "Downloaded verbatim from an immutable GitHub commit; raw data are excluded from Git. No explicit repository/data license was found during this audit."
+    },
+    {
+      "dataset_name": "Davis (DeepDTA repository version)",
+      "dataset_version": "a546a8433a6822e958f36171c4356ad6f414d623",
+      "source_repository": "https://github.com/hkmztrk/DeepDTA",
+      "source_url": "https://raw.githubusercontent.com/hkmztrk/DeepDTA/a546a8433a6822e958f36171c4356ad6f414d623/data/README.md",
+      "retrieval_time_utc": "2026-07-15T03:38:03.029242+00:00",
+      "local_relative_path": "data/raw/deepdta_davis/README.md",
+      "byte_size": 3454,
+      "sha256": "d9e9dc9091e5915e520b394eb1950726c8073421ac8d443b6382fcc4534283a3",
+      "file_role": "official DeepDTA data format and transformation documentation",
+      "license_status": "unclear",
+      "citation": "Ozturk H, Ozgur A, Ozkirimli E. DeepDTA: deep drug-target binding affinity prediction. Bioinformatics. 2018;34(17):i821-i829. doi:10.1093/bioinformatics/bty593.",
+      "notes": "Downloaded verbatim from an immutable GitHub commit; raw data are excluded from Git. No explicit repository/data license was found during this audit."
+    }
+  ]
+}

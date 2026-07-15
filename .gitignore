@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.pytest_tmp/
 .coverage
 htmlcov/
 .idea/
@@ -19,6 +20,7 @@ outputs/logs/*
 
 # Keep the directory structure in Git.
 !data/raw/.gitkeep
+!data/raw/data_manifest.json
 !data/interim/.gitkeep
 !data/processed/.gitkeep
 !outputs/models/.gitkeep
