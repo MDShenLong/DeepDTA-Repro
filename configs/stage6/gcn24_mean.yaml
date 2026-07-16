@@ -1,0 +1,8 @@
+graph_hidden_dim: 24
+protein_embedding_dim: 12
+protein_channels: 12
+protein_kernel_sizes: [5, 7]
+hidden_dims: [96, 48]
+pooling: mean
+dropout: 0.2
+padding_index: 0

@@ -1,0 +1,8 @@
+seeds: [2025, 3407, 7919]
+selection_seed: 2025
+selection_primary_metric: rmse
+selection_secondary_metric: mae
+bootstrap_seed: 6106
+bootstrap_resamples: 500
+graph_candidates: [gcn24_mean, gcn32_max]
+test_policy: evaluate_only_after_validation_selection

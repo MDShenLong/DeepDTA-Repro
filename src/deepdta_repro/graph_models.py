@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+from pathlib import Path
 from typing import Any
 
 import torch
 from torch import nn
+import yaml
 
 from deepdta_repro.models import SequenceCNN
 from deepdta_repro.molecular_graph import MolecularGraphBatch
@@ -34,6 +36,20 @@ class GraphDTAConfig:
             raise ValueError("GraphDTA dimensions must be positive integers")
         if self.pooling not in {"mean", "max"} or not 0 <= self.dropout < 1 or self.padding_index != 0:
             raise ValueError("Invalid pooling, dropout, or padding index")
+
+
+def load_graph_model_config(path: Path, *, atom_feature_dim: int, bond_feature_dim: int,
+                            protein_vocab_size: int) -> GraphDTAConfig:
+    value = yaml.safe_load(path.read_text(encoding="utf-8"))
+    expected = {"graph_hidden_dim", "protein_embedding_dim", "protein_channels",
+                "protein_kernel_sizes", "hidden_dims", "pooling", "dropout", "padding_index"}
+    if not isinstance(value, dict) or set(value) != expected:
+        raise ValueError(f"Invalid GraphDTA config fields in {path}")
+    value["protein_kernel_sizes"] = tuple(value["protein_kernel_sizes"])
+    value["hidden_dims"] = tuple(value["hidden_dims"])
+    config = GraphDTAConfig(atom_feature_dim, bond_feature_dim, protein_vocab_size, **value)
+    config.validate()
+    return config
 
 
 class EdgeGraphConv(nn.Module):
@@ -101,4 +117,3 @@ class GraphDTA(nn.Module):
 
     def configuration(self) -> dict[str, Any]:
         return asdict(self.config)
-
