@@ -32,9 +32,9 @@ def attach_prediction_diagnostics(
         test["protein_sequence_group_id"].map(protein_frequency).fillna(0).astype(int)
     )
     try:
-        test["pkd_quantile_bin"] = pd.qcut(
-            test["pkd"], q=4, labels=["Q1", "Q2", "Q3", "Q4"], duplicates="drop"
-        )
+        # Davis has a large point mass at pKd=5, so duplicate quantile edges
+        # must be merged instead of assigning a misleading four-bin label set.
+        test["pkd_quantile_bin"] = pd.qcut(test["pkd"], q=4, duplicates="drop")
     except ValueError:
         test["pkd_quantile_bin"] = "insufficient_unique_values"
     return test

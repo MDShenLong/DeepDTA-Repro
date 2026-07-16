@@ -1,9 +1,11 @@
 .venv/
+.venv-gpu/
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
 .pytest_tmp/
+.matplotlib/
 .coverage
 htmlcov/
 .idea/
@@ -41,6 +43,20 @@ data/splits/*/*
 !outputs/logs/.gitkeep
 !outputs/experiments/.gitkeep
 !outputs/stage5/.gitkeep
+!outputs/stage5/selection/
+outputs/stage5/selection/*
+!outputs/stage5/selection/candidate_results.json
+!outputs/stage5/selection/selected_models.json
+!outputs/stage5/analysis/
+outputs/stage5/analysis/*
+!outputs/stage5/analysis/deepdta_seed_metrics.csv
+!outputs/stage5/analysis/deepdta_seed_summary.csv
+!outputs/stage5/analysis/ensemble_and_baseline_metrics.csv
+!outputs/stage5/analysis/bootstrap_intervals.json
+!outputs/stage5/analysis/paired_deepdta_minus_ridge.json
+!outputs/stage5/analysis/cold_drug_calibration.json
+!outputs/stage5/analysis/extreme_error_summary.csv
+!outputs/stage5/analysis/test_composition.json
 
 .ipynb_checkpoints/
 *.log

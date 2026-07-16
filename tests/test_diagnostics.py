@@ -37,3 +37,11 @@ def test_grouped_error_summary_reports_sample_counts() -> None:
     assert summary["sample_count"].sum() == 4
     assert set(summary["protein_truncated"]) == {False, True}
 
+
+def test_pkd_quantile_bins_merge_duplicate_edges() -> None:
+    table = pd.concat([_table().iloc[[0]]] * 8 + [_table().iloc[[1]], _table().iloc[[2]]], ignore_index=True)
+    table["sample_id"] = [f"sample-{index}" for index in range(len(table))]
+    result = attach_prediction_diagnostics(
+        table, np.arange(len(table)), table.pkd.to_numpy(), np.array([0])
+    )
+    assert "insufficient_unique_values" not in result.pkd_quantile_bin.astype(str).tolist()

@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from deepdta_repro.data_download import sha256_file
 from deepdta_repro.robustness import (
     bootstrap_metrics,
     fit_linear_calibrator,
@@ -47,3 +48,8 @@ def test_linear_calibration_uses_only_passed_validation_vectors() -> None:
     np.testing.assert_allclose(calibrator.predict([5.0, 6.0]), [13.0, 15.0])
     assert calibrator.fitted_sample_count == 4
 
+
+def test_stage4_results_are_not_overwritten() -> None:
+    stage4 = ROOT / "outputs/metrics/experiment_results.json"
+    assert sha256_file(stage4) == "11386c5013fc69456981be2042f05124ed651a3d49339cba8f9ef025f35b561a"
+    assert (ROOT / "outputs/stage5").resolve() not in stage4.resolve().parents

@@ -18,7 +18,7 @@ from deepdta_repro.dataset import AffinityDataset, create_dataloader, load_encod
 from deepdta_repro.features import FeatureConfig, build_feature_matrix
 from deepdta_repro.metrics import regression_metrics
 from deepdta_repro.models import DeepDTA, load_model_config
-from deepdta_repro.training import load_checkpoint, load_training_config, predict_model, set_global_seed, train_model
+from deepdta_repro.training import load_checkpoint, load_training_config, predict_model, select_device, set_global_seed, train_model
 
 SPLITS = ("official_setting1", "random", "cold_drug", "cold_protein")
 
@@ -116,15 +116,16 @@ def _formal_deep(root: Path, split: str, model_name: str, seed: int) -> dict[str
     training_config = replace(load_training_config(training_path), seed=seed)
     folds = range(5) if split == "official_setting1" else (0,)
     test_frames, validation_frames, records = [], [], []
+    device = select_device()
     for fold in folds:
         frozen, smiles, protein, loaders = _loaders(root, split, fold, seed, training_config.batch_size, ("train", "validation", "test"))
         config = load_model_config(model_path, smiles_vocab_size=smiles.vocabulary_size, protein_vocab_size=protein.vocabulary_size)
         model = DeepDTA(config)
         label = f"fold_{fold}" if split == "official_setting1" else "single"
         output = root / "outputs/stage5/formal" / split / model_name / f"seed_{seed}" / label
-        training = train_model(model, loaders["train"], loaders["validation"], training_config, output, device=torch.device("cpu"))
-        vy, vp, vi = predict_model(model, loaders["validation"], device=torch.device("cpu"))
-        ty, tp, ti = predict_model(model, loaders["test"], device=torch.device("cpu"))
+        training = train_model(model, loaders["train"], loaders["validation"], training_config, output, device=device)
+        vy, vp, vi = predict_model(model, loaders["validation"], device=device)
+        ty, tp, ti = predict_model(model, loaders["test"], device=device)
         validation_frames.append(_prediction_frame(vy, vp, vi))
         test_frames.append(_prediction_frame(ty, tp, ti))
         records.append({"fold": fold, "best_epoch": training["best_epoch"], "training_seconds": training["elapsed_seconds"]})
@@ -139,7 +140,7 @@ def _formal_deep(root: Path, split: str, model_name: str, seed: int) -> dict[str
     result = {"split": split, "model": model_name, "seed": seed, "metrics": regression_metrics(test.y_true, test.y_pred),
               "validation_metrics": regression_metrics(validation.y_true, validation.y_pred), "folds": records,
               "parameter_count": model.parameter_count, "total_training_seconds": sum(float(x["training_seconds"]) for x in records),
-              "test_used_for_selection": False, "source_sample_sha256": frozen.sample_sha256}
+              "test_used_for_selection": False, "source_sample_sha256": frozen.sample_sha256, "device": str(device)}
     _write_json(base / "summary.json", result)
     print(f"formal {split} {model_name} seed={seed} RMSE={result['metrics']['rmse']:.6f}", flush=True)
     return result
