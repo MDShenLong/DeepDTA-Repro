@@ -1,24 +1,30 @@
-# 导师汇报摘要：DeepDTA稳健性与误差诊断
+# 导师汇报一页摘要：从 DeepDTA 到 GraphDTA
 
-## 科学问题
+## 研究问题
 
-本项目预测“小分子—蛋白”结合亲和力。关键不只是随机划分上的分数，而是模型面对**没见过的药物**或**没见过的蛋白序列**时是否仍然可靠。random split中同一药物和蛋白可同时出现在训练与测试集，容易让模型利用身份记忆；cold-drug和cold-protein则更接近真实的新实体应用。
+本项目预测小分子与蛋白质的结合亲和力 pKd。真正的问题不是模型能否在“见过相似身份”的随机测试集上得高分，而是面对**新药物、新蛋白序列或新分子骨架**时能否泛化。为此，我们固定 Davis 数据和五套划分，比较简单统计模型、传统机器学习、SMILES 字符 CNN（DeepDTA）和分子图网络（GraphDTA）。
 
-## 做了什么
+## 为什么 random 和 cold 都要做
 
-我们预先固定3个随机种子，比较了小型与中型DeepDTA，只根据验证集RMSE选择配置；测试集在配置冻结后才评价。还加入了非线性传统模型HistGradientBoosting，并用500次配对bootstrap判断DeepDTA与Ridge的差异是否稳定。所有正式神经网络实验在RTX 4060 GPU上完成，冻结数据划分没有改变。
+random split 中训练集和测试集共享大量药物/蛋白身份，模型可能通过身份相关模式获得较好成绩。cold-drug、cold-protein 和 scaffold split 强制隔离相应实体，更接近真实新实体预测。不同 split 的标签分布也不同，所以不应只比较跨 split 的绝对 RMSE；最可靠的是在**同一测试样本**上配对比较模型。
 
-## 最可靠的发现
+## 方法与可信度
 
-1. DeepDTA相对Ridge的优势在official、random和cold-drug上有稳定统计证据。三者RMSE分别改善约0.043、0.041和0.080，95%配对区间均不跨0。
-2. cold-protein中DeepDTA与Ridge的RMSE差仅约0.004，置信区间跨0，不能断言DeepDTA稳定更优；但MAE和排序指标仍较好。
-3. 非线性表格模型在official、random和cold-protein上优于DeepDTA。简单模型能击败神经网络，是因为Morgan指纹与蛋白组成已经包含强信号，而且random场景有大量身份重叠；更复杂不等于更能泛化。
-4. cold-drug DeepDTA有排序能力，但预测范围过窄：预测标准差0.460，真实标签标准差0.864。低pKd被高估、高pKd被低估。仅用验证集拟合的线性校准在测试集反而使RMSE从0.851恶化到0.924，说明校准关系不稳定。
-5. cold-protein RMSE低于random，主要不能解释为“新蛋白更容易”。其测试标签标准差更窄（0.827 vs 0.896），测试中只有41个唯一蛋白序列组；Dummy基线也同步变好。
-6. 蛋白长度超过1500后的截断影响不一致。只有cold-protein中截断组明显更差，而且各截断组样本较少，暂不能作因果结论。
+- 30,056 个有效 Davis 药物—蛋白样本，原始文件、样本表和 split 全部哈希冻结。
+- 测试集不用于调参；神经网络使用预先固定的 3 个种子并做预测集成。
+- 同时报告 RMSE、MAE、R²、相关系数、CI 和配对 bootstrap 95% 区间。
+- GraphDTA 只改变药物表示，蛋白 CNN 保持同一模型家族，减少混杂。
 
-## 结论与研究价值
+## 最可靠发现
 
-当前DeepDTA的真实优势是：相对线性Ridge，它能学到更有用的非线性序列规律，尤其改善新药物场景的排序和平均误差。主要不足是数值校准、对随机种子的敏感性，以及仍被强传统基线击败。
+1. **复杂模型并非总是更好。** HistGradientBoosting 在 official、random、cold-protein 上 RMSE 最低（0.612、0.601、0.658），超过 DeepDTA 和 GraphDTA。Morgan 指纹和蛋白组成已提供强信号，数据规模又较小。
+2. **GraphDTA 的优势是场景特异的。** cold-drug 中 GraphDTA RMSE 0.800，优于 DeepDTA 0.851；配对差值为 -0.051，95% 区间 [-0.064, -0.040]。但它在另外四套 split 上均未超过 DeepDTA。
+3. **新药物仍是最困难的核心问题。** GraphDTA 提升了 cold-drug 的平均误差与排序，却把预测标准差压缩到 0.322，而真实标签为 0.864；高 pKd 组 RMSE 仍达 1.455，最差 5% 样本贡献 56.8% 的平方误差。
+4. **scaffold 结果要谨慎。** 68 个 Davis 药物恰好形成 68 个不同 scaffold 组，因此新 split 更像另一套 cold-drug；它不能代表含多个同骨架类似物的大型药物化学任务。
+5. **cold-protein RMSE 较低不等于泛化更容易。** 该 test 的标签分布更窄、group 更少，Dummy 也同时更好。
 
-项目仍属于“现代PyTorch概念/近似复现”，不是原论文的精确复现。下一步可以研究GraphDTA或蛋白语言模型，但建议先把HistGradientBoosting作为必须击败的基线，并预先规定外部验证或更严格划分；否则增加模型复杂度可能只提高random split分数，而不能证明科学泛化价值。
+## 结论与下一步
+
+项目完成了现代 PyTorch 的 DeepDTA/GraphDTA 概念与近似复现，但不是原论文精确复现。GraphDTA 在 cold-drug 有真实收益，却没有稳定超过 DeepDTA 或 HGB，也没有解决高亲和力尾部和校准问题；增加的计算复杂度尚不值得继续无边界扩展。
+
+建议先停止加入 ESM、Transformer 或更大 GNN。下一步最有研究价值的是：使用药物更多、每个 scaffold 有多个成员、带外部验证的数据集，预先规定 group-level 统计，再检验图表示是否真正改善新药物泛化。

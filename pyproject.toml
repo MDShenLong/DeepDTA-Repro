@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deepdta-repro"
-version = "0.1.0"
+version = "1.0.0"
 description = "A reproducible educational PyTorch implementation of the core DeepDTA idea."
 readme = "README.md"
 requires-python = ">=3.11"

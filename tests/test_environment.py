@@ -8,8 +8,8 @@ import deepdta_repro
 
 
 def test_package_version() -> None:
-    """The installed package should expose its initial semantic version."""
-    assert deepdta_repro.__version__ == "0.1.0"
+    """The installed package should expose its release semantic version."""
+    assert deepdta_repro.__version__ == "1.0.0"
 
 
 def test_core_dependencies_import() -> None:
