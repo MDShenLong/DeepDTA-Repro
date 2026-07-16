@@ -1,5 +1,7 @@
 .venv/
 .venv-gpu/
+venv/
+env/
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -10,6 +12,13 @@ __pycache__/
 htmlcov/
 .idea/
 .vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings.
+.env
+.env.*
+!.env.example
 
 # Raw/intermediate/processed datasets and generated experiment artifacts.
 data/raw/*
@@ -23,6 +32,13 @@ outputs/logs/*
 outputs/experiments/*
 outputs/stage5/*
 outputs/stage6/*
+
+# Model checkpoints and weights.
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.h5
 
 # Keep the directory structure in Git.
 !data/raw/.gitkeep
