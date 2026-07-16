@@ -22,6 +22,7 @@ outputs/figures/*
 outputs/logs/*
 outputs/experiments/*
 outputs/stage5/*
+outputs/stage6/*
 
 # Keep the directory structure in Git.
 !data/raw/.gitkeep
@@ -43,6 +44,7 @@ data/splits/*/*
 !outputs/logs/.gitkeep
 !outputs/experiments/.gitkeep
 !outputs/stage5/.gitkeep
+!outputs/stage6/.gitkeep
 !outputs/stage5/selection/
 outputs/stage5/selection/*
 !outputs/stage5/selection/candidate_results.json
