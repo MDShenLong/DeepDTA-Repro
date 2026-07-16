@@ -1,0 +1,96 @@
+{
+  "partitions": [
+    {
+      "partition": "train",
+      "samples": 23868,
+      "drugs": 54,
+      "scaffolds": 54,
+      "pkd_mean": 5.461737459150757,
+      "pkd_std": 0.891867982679694,
+      "target_fraction": 0.8,
+      "actual_fraction": 0.7941176470588235
+    },
+    {
+      "partition": "validation",
+      "samples": 3094,
+      "drugs": 7,
+      "scaffolds": 7,
+      "pkd_mean": 5.244021497715244,
+      "pkd_std": 0.6551248455549448,
+      "target_fraction": 0.1,
+      "actual_fraction": 0.10294117647058823
+    },
+    {
+      "partition": "test",
+      "samples": 3094,
+      "drugs": 7,
+      "scaffolds": 7,
+      "pkd_mean": 5.580340747938683,
+      "pkd_std": 1.0725661983122738,
+      "target_fraction": 0.1,
+      "actual_fraction": 0.10294117647058823
+    }
+  ],
+  "metadata": {
+    "schema_version": 1,
+    "split_name": "scaffold",
+    "generated_time_utc": "2026-07-16T02:52:18.543052+00:00",
+    "configuration": {
+      "split_name": "scaffold",
+      "seed": 2025,
+      "label_column": "pkd",
+      "train_fraction": 0.8,
+      "validation_fraction": 0.1,
+      "test_fraction": 0.1,
+      "smiles_max_length": 100,
+      "protein_max_length": 1500,
+      "padding_side": "right",
+      "truncation_side": "right",
+      "group_column": "scaffold_id",
+      "source_sample_sha256": "373f393008a176995773db5fd096c6efd65447008af4e92fcc2ec5aaeaef5aee",
+      "candidate_searches": 5000
+    },
+    "environment": {
+      "python": "3.14.5",
+      "numpy": "2.5.1",
+      "pandas": "3.0.3"
+    },
+    "source_sample_sha256": "373f393008a176995773db5fd096c6efd65447008af4e92fcc2ec5aaeaef5aee",
+    "files": {
+      "train.csv": {
+        "sha256": "2ffba8d42e3cc165c031aaa8dabaf80233fbeae1b64eb73b01bc5b6960f256e3",
+        "sample_count": 23868
+      },
+      "validation.csv": {
+        "sha256": "a9f04392195bb53cfd1b1a994acffb91a2491322b6133c60b8e2e377f396b878",
+        "sample_count": 3094
+      },
+      "test.csv": {
+        "sha256": "2ee9b7513b07d32f9ed6c3e9b55e68ed4a4f3d7d405520b31d686ec6361a5f14",
+        "sample_count": 3094
+      }
+    },
+    "leakage_audit": {
+      "sample_counts": {
+        "train": 23868,
+        "validation": 3094,
+        "test": 3094
+      },
+      "drug_counts": {
+        "train": 54,
+        "test": 7,
+        "validation": 7
+      },
+      "scaffold_counts": {
+        "train": 54,
+        "test": 7,
+        "validation": 7
+      },
+      "sample_overlap": 0,
+      "drug_overlap": 0,
+      "scaffold_overlap": 0,
+      "complete_coverage": true
+    },
+    "training_contract": "Training code must read these files and must not resplit."
+  }
+}

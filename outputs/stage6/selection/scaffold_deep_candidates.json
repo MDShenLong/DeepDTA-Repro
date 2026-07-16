@@ -1,0 +1,34 @@
+[
+  {
+    "model": "tiny",
+    "validation_metrics": {
+      "mse": 0.4365089731403764,
+      "rmse": 0.6606882571533843,
+      "mae": 0.35484917069837674,
+      "r2": -0.017056357446904924,
+      "pearson": 0.20907408768305935,
+      "spearman": 0.1512325104608501,
+      "ci": 0.600758437757026
+    },
+    "parameter_count": 5569,
+    "best_epoch": 3,
+    "training_seconds": 15.844664700000067,
+    "test_accessed": false
+  },
+  {
+    "model": "medium",
+    "validation_metrics": {
+      "mse": 0.4282167635811269,
+      "rmse": 0.6543827347822733,
+      "mae": 0.3694654232313653,
+      "r2": 0.0022643094086755022,
+      "pearson": 0.21916257038634707,
+      "spearman": 0.21130487438623008,
+      "ci": 0.6407630159011365
+    },
+    "parameter_count": 11809,
+    "best_epoch": 1,
+    "training_seconds": 20.464928900000814,
+    "test_accessed": false
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "official_setting1": {
+    "candidate": "gcn32_max",
+    "validation_metrics": {
+      "mse": 0.5888472565630041,
+      "rmse": 0.7673638358451642,
+      "mae": 0.49488682117856636,
+      "r2": 0.26420505847046105,
+      "pearson": 0.5220436194952739,
+      "spearman": 0.5065857346810224,
+      "ci": 0.7737154520614181
+    },
+    "selection_rule": "minimum validation RMSE; MAE tie-break",
+    "test_accessed": false
+  },
+  "random": {
+    "candidate": "gcn32_max",
+    "validation_metrics": {
+      "mse": 0.6448105651600236,
+      "rmse": 0.8030009745697844,
+      "mae": 0.4871384995981446,
+      "r2": 0.2366720190756929,
+      "pearson": 0.5338182326359324,
+      "spearman": 0.5153553646980745,
+      "ci": 0.7776924752514921
+    },
+    "selection_rule": "minimum validation RMSE; MAE tie-break",
+    "test_accessed": false
+  },
+  "cold_drug": {
+    "candidate": "gcn24_mean",
+    "validation_metrics": {
+      "mse": 0.800969074056595,
+      "rmse": 0.894968755910839,
+      "mae": 0.5584050041672177,
+      "r2": 0.3080848755976556,
+      "pearson": 0.6393856431157824,
+      "spearman": 0.6017082304607921,
+      "ci": 0.8068123705169443
+    },
+    "selection_rule": "minimum validation RMSE; MAE tie-break",
+    "test_accessed": false
+  },
+  "cold_protein": {
+    "candidate": "gcn32_max",
+    "validation_metrics": {
+      "mse": 0.7522727430391017,
+      "rmse": 0.8673365800190268,
+      "mae": 0.5562892750622754,
+      "r2": 0.12902895424590055,
+      "pearson": 0.3613122315514996,
+      "spearman": 0.40902454847319325,
+      "ci": 0.716283337236539
+    },
+    "selection_rule": "minimum validation RMSE; MAE tie-break",
+    "test_accessed": false
+  },
+  "scaffold": {
+    "candidate": "gcn32_max",
+    "validation_metrics": {
+      "mse": 0.4153457678660915,
+      "rmse": 0.6444732483711729,
+      "mae": 0.4085437915520893,
+      "r2": 0.0322534478322718,
+      "pearson": 0.25932234669040133,
+      "spearman": 0.2594969085854847,
+      "ci": 0.6735116617871687
+    },
+    "selection_rule": "minimum validation RMSE; MAE tie-break",
+    "test_accessed": false
+  }
+}

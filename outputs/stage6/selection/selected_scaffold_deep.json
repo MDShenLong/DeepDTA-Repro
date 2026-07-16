@@ -1,0 +1,16 @@
+{
+  "model": "medium",
+  "validation_metrics": {
+    "mse": 0.4282167635811269,
+    "rmse": 0.6543827347822733,
+    "mae": 0.3694654232313653,
+    "r2": 0.0022643094086755022,
+    "pearson": 0.21916257038634707,
+    "spearman": 0.21130487438623008,
+    "ci": 0.6407630159011365
+  },
+  "parameter_count": 11809,
+  "best_epoch": 1,
+  "training_seconds": 20.464928900000814,
+  "test_accessed": false
+}
